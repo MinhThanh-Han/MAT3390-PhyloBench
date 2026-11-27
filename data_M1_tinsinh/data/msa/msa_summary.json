@@ -1,0 +1,64 @@
+[
+  {
+    "gene": "MT-CYB",
+    "n_taxa": 6,
+    "aligned_length": 1141,
+    "complete_deletion_cols": 1140,
+    "complete_retained_pct": 99.91,
+    "cols_with_gap": 1,
+    "cols_with_ambiguous": 0,
+    "total_gaps": 1,
+    "gap_pct": 0.015,
+    "pairwise_min_cols": 1140,
+    "pairwise_max_cols": 1141,
+    "ambiguous_sites": []
+  },
+  {
+    "gene": "COI",
+    "n_taxa": 6,
+    "aligned_length": 1569,
+    "complete_deletion_cols": 1537,
+    "complete_retained_pct": 97.96,
+    "cols_with_gap": 32,
+    "cols_with_ambiguous": 0,
+    "total_gaps": 128,
+    "gap_pct": 1.36,
+    "pairwise_min_cols": 1537,
+    "pairwise_max_cols": 1551,
+    "ambiguous_sites": []
+  },
+  {
+    "gene": "16S",
+    "n_taxa": 6,
+    "aligned_length": 1590,
+    "complete_deletion_cols": 1538,
+    "complete_retained_pct": 96.73,
+    "cols_with_gap": 52,
+    "cols_with_ambiguous": 1,
+    "total_gaps": 176,
+    "gap_pct": 1.845,
+    "pairwise_min_cols": 1542,
+    "pairwise_max_cols": 1558,
+    "ambiguous_sites": [
+      {
+        "label": "Homo_sap",
+        "col_1based": 1462,
+        "char": "N"
+      }
+    ]
+  },
+  {
+    "gene": "HBB",
+    "n_taxa": 6,
+    "aligned_length": 444,
+    "complete_deletion_cols": 438,
+    "complete_retained_pct": 98.65,
+    "cols_with_gap": 6,
+    "cols_with_ambiguous": 0,
+    "total_gaps": 6,
+    "gap_pct": 0.225,
+    "pairwise_min_cols": 438,
+    "pairwise_max_cols": 444,
+    "ambiguous_sites": []
+  }
+]

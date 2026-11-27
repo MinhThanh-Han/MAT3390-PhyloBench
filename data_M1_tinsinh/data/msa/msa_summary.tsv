@@ -1,0 +1,5 @@
+gene	n_taxa	aligned_length	complete_deletion_cols	complete_retained_pct	cols_with_gap	cols_with_ambiguous	total_gaps	gap_pct	pairwise_min_cols	pairwise_max_cols
+MT-CYB	6	1141	1140	99.91	1	0	1	0.015	1140	1141
+COI	6	1569	1537	97.96	32	0	128	1.36	1537	1551
+16S	6	1590	1538	96.73	52	1	176	1.845	1542	1558
+HBB	6	444	438	98.65	6	0	6	0.225	438	444
