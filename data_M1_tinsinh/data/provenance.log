@@ -1,0 +1,48 @@
+2026-11-27T09:13:19+00:00	START	m1_fetch_ncbi v1.0.0	args={'config': 'config.json', 'out': 'data', 'email': 'nguyenthetrang33@gmail.com', 'api_key': None, 'lock': None, 'refresh': False, 'refresh_raw': False, 'offline': False, 'genes': None}
+2026-11-27T09:13:19+00:00	OK	efetch nuccore NC_012920.1 gb
+2026-11-27T09:13:19+00:00	OK	efetch nuccore NC_001643.1 gb
+2026-11-27T09:13:19+00:00	OK	efetch nuccore NC_011120.1 gb
+2026-11-27T09:13:20+00:00	OK	efetch nuccore NC_002083.1 gb
+2026-11-27T09:13:20+00:00	OK	efetch nuccore NC_005943.1 gb
+2026-11-27T09:13:21+00:00	OK	efetch nuccore NC_006853.1 gb
+2026-11-27T09:13:21+00:00	OK	esearch gene term=ortholog_gene_3043[group] AND "Homo sapiens"[Organism]
+2026-11-27T09:13:22+00:00	OK	elink gene->nuccore refseqrna id=3043
+2026-11-27T09:13:22+00:00	OK	esummary nuccore n=1
+2026-11-27T09:13:22+00:00	OK	efetch nuccore NM_000518.5 gb
+2026-11-27T09:13:23+00:00	OK	esearch gene term=ortholog_gene_3043[group] AND "Pan troglodytes"[Organism]
+2026-11-27T09:13:23+00:00	OK	esearch gene term=HBB[Gene Name] AND "Pan troglodytes"[Organism] AND alive[prop]
+2026-11-27T09:13:24+00:00	OK	elink gene->nuccore refseqrna id=450978
+2026-11-27T09:13:24+00:00	OK	esummary nuccore n=1
+2026-11-27T09:13:24+00:00	OK	efetch nuccore XM_508242.5 gb
+2026-11-27T09:13:25+00:00	OK	esearch gene term=ortholog_gene_3043[group] AND "Gorilla gorilla"[Organism]
+2026-11-27T09:13:25+00:00	OK	esearch gene term=HBB[Gene Name] AND "Gorilla gorilla"[Organism] AND alive[prop]
+2026-11-27T09:13:25+00:00	OK	elink gene->nuccore refseqrna id=101126932
+2026-11-27T09:13:26+00:00	OK	esummary nuccore n=1
+2026-11-27T09:13:26+00:00	OK	efetch nuccore XM_019036164.3 gb
+2026-11-27T09:13:26+00:00	OK	esearch gene term=ortholog_gene_3043[group] AND "Pongo abelii"[Organism]
+2026-11-27T09:13:27+00:00	OK	elink gene->nuccore refseqrna id=100438527
+2026-11-27T09:13:27+00:00	OK	esummary nuccore n=1
+2026-11-27T09:13:28+00:00	OK	efetch nuccore XM_002822127.6 gb
+2026-11-27T09:13:28+00:00	OK	esearch gene term=ortholog_gene_3043[group] AND "Macaca mulatta"[Organism]
+2026-11-27T09:13:28+00:00	OK	esearch gene term=HBB[Gene Name] AND "Macaca mulatta"[Organism] AND alive[prop]
+2026-11-27T09:13:29+00:00	OK	elink gene->nuccore refseqrna id=715559
+2026-11-27T09:13:29+00:00	OK	esummary nuccore n=1
+2026-11-27T09:13:29+00:00	OK	efetch nuccore NM_001164428.1 gb
+2026-11-27T09:13:30+00:00	OK	esearch gene term=ortholog_gene_3043[group] AND "Bos taurus"[Organism]
+2026-11-27T09:13:30+00:00	OK	esearch gene term=HBB[Gene Name] AND "Bos taurus"[Organism] AND alive[prop]
+2026-11-27T09:13:31+00:00	OK	elink gene->nuccore refseqrna id=280813
+2026-11-27T09:13:31+00:00	OK	esummary nuccore n=1
+2026-11-27T09:13:31+00:00	OK	efetch nuccore NM_173917.2 gb
+2026-11-27T09:13:31+00:00	END	24 chuoi, 1 canh bao
+2026-11-27T18:22:05+00:00	START	fetch_ncbi v1.0.0 offline=True
+2026-11-27T18:22:06+00:00	END	24 chuoi, 1 canh bao
+2026-11-27T18:32:05+00:00	START	fetch_ncbi v1.0.0 offline=True
+2026-11-27T18:32:07+00:00	END	24 chuoi, 1 canh bao
+2026-11-27T19:16:56+00:00	START	fetch_ncbi v1.0.0 offline=True
+2026-11-27T19:16:58+00:00	END	24 chuoi, 1 canh bao
+2026-11-27T19:18:58+00:00	START	fetch_ncbi v1.0.0 offline=True
+2026-11-27T19:18:59+00:00	END	24 chuoi, 1 canh bao
+2026-11-27T19:20:09+00:00	START	fetch_ncbi v1.0.0 offline=True
+2026-11-27T19:20:11+00:00	END	24 chuoi, 1 canh bao
+2026-11-27T19:25:52+00:00	START	fetch_ncbi v1.0.0 offline=True
+2026-11-27T19:25:53+00:00	END	24 chuoi, 1 canh bao

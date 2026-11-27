@@ -1,0 +1,175 @@
+LOCUS       NM_173917                633 bp    mRNA    linear   MAM 27-APR-2025
+DEFINITION  Bos taurus hemoglobin, beta (HBB), mRNA.
+ACCESSION   NM_173917
+VERSION     NM_173917.2
+KEYWORDS    RefSeq.
+SOURCE      Bos taurus (domestic cattle)
+  ORGANISM  Bos taurus
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Laurasiatheria; Artiodactyla; Ruminantia;
+            Pecora; Bovidae; Bovinae; Bos.
+REFERENCE   1  (bases 1 to 633)
+  AUTHORS   Iram,A., Alam,T., Khan,J.M., Khan,T.A., Khan,R.H. and Naeem,A.
+  TITLE     Molten globule of hemoglobin proceeds into aggregates and advanced
+            glycated end products
+  JOURNAL   PLoS One 8 (8), e72075 (2013)
+   PUBMED   23991043
+  REMARK    GeneRIF: Data indicate that on incubating hemoglobin with glyoxal
+            for 0-20 days, advanced glycation end products (AGEs) were detected
+            on day 20.
+REFERENCE   2  (bases 1 to 633)
+  AUTHORS   Tanaka,K., Takizawa,T., Dorji,T., Amano,T., Mannen,H., Maeda,Y.,
+            Yamamoto,Y. and Namikawa,T.
+  TITLE     Polymorphisms in the bovine hemoglobin-beta gene provide evidence
+            for gene-flow between wild species of Bos (Bibos) and domestic
+            cattle in Southeast Asia
+  JOURNAL   Anim Sci J 82 (1), 36-45 (2011)
+   PUBMED   21269357
+REFERENCE   3  (bases 1 to 633)
+  AUTHORS   Zimin,A.V., Delcher,A.L., Florea,L., Kelley,D.R., Schatz,M.C.,
+            Puiu,D., Hanrahan,F., Pertea,G., Van Tassell,C.P., Sonstegard,T.S.,
+            Marcais,G., Roberts,M., Subramanian,P., Yorke,J.A. and
+            Salzberg,S.L.
+  TITLE     A whole-genome assembly of the domestic cow, Bos taurus
+  JOURNAL   Genome Biol 10 (4), R42 (2009)
+   PUBMED   19393038
+REFERENCE   4  (bases 1 to 633)
+  AUTHORS   Boys,B.L., Kuprowski,M.C. and Konermann,L.
+  TITLE     Symmetric behavior of hemoglobin alpha- and beta- subunits during
+            acid-induced denaturation observed by electrospray mass
+            spectrometry
+  JOURNAL   Biochemistry 46 (37), 10675-10684 (2007)
+   PUBMED   17718518
+  REMARK    GeneRIF: The acid-induced denaturation of Hb follows a highly
+            symmetric mechanism.
+REFERENCE   5  (bases 1 to 633)
+  AUTHORS   Safo,M.K. and Abraham,D.J.
+  TITLE     The X-ray structure determination of bovine carbonmonoxy hemoglobin
+            at 2.1 A resoultion and its relationship to the quaternary
+            structures of other hemoglobin crystal froms
+  JOURNAL   Protein Sci 10 (6), 1091-1099 (2001)
+   PUBMED   11369847
+REFERENCE   6  (bases 1 to 633)
+  AUTHORS   Amarante,M.R., Gallagher,D.S., Burzlaff,J.D., Lopes,C.R.,
+            Womack,J.E., Taylor,J.F. and Davis,S.K.
+  TITLE     Physical mapping of ADCY2, FSHB and HBB to bovine chromosome 15 by
+            FISH of bovine bacterial artificial chromosome clones
+  JOURNAL   Cytogenet Cell Genet 85 (3-4), 271-272 (1999)
+   PUBMED   10449916
+REFERENCE   7  (bases 1 to 633)
+  AUTHORS   Perutz,M.F., Fermi,G., Poyart,C., Pagnier,J. and Kister,J.
+  TITLE     A novel allosteric mechanism in haemoglobin. Structure of bovine
+            deoxyhaemoglobin, absence of specific chloride-binding sites and
+            origin of the chloride-linked Bohr effect in bovine and human
+            haemoglobin
+  JOURNAL   J Mol Biol 233 (3), 536-545 (1993)
+   PUBMED   8411160
+REFERENCE   8  (bases 1 to 633)
+  AUTHORS   Schimenti,J.C. and Duncan,C.H.
+  TITLE     Ruminant globin gene structures suggest an evolutionary role for
+            Alu-type repeats
+  JOURNAL   Nucleic Acids Res 12 (3), 1641-1655 (1984)
+   PUBMED   6322113
+REFERENCE   9  (bases 1 to 633)
+  AUTHORS   Schroeder,W.A., Shelton,J.R., Shelton,J.B., Apell,G., Huisman,T.H.,
+            Smith,L.L. and Carr,W.R.
+  TITLE     Amino acid sequences in the -chains of adult bovine hemoglobins
+            C-Rhodesia and D-Zambia
+  JOURNAL   Arch Biochem Biophys 152 (1), 222-232 (1972)
+   PUBMED   4561255
+REFERENCE   10 (bases 1 to 633)
+  AUTHORS   Schroeder,W.A., Shelton,J.R., Shelton,J.B., Robberson,B. and
+            Babin,D.R.
+  TITLE     A comparison of amino acid sequences in the beta-chains of adult
+            bovine hemoglobins A and B
+  JOURNAL   Arch Biochem Biophys 120 (1), 124-135 (1967)
+   PUBMED   6048711
+COMMENT     VALIDATED REFSEQ: This record has undergone validation or
+            preliminary review. The reference sequence was derived from
+            DY458388.1 and DY466682.1.
+            
+            On Nov 16, 2007 this sequence version replaced NM_173917.1.
+            
+            ##Evidence-Data-START##
+            Transcript exon combination :: EV634527.1, AM008843.1 [ECO:0000332]
+            RNAseq introns              :: single sample supports all introns
+                                           SAMN03145412, SAMN03145413
+                                           [ECO:0000348]
+            ##Evidence-Data-END##
+PRIMARY     REFSEQ_SPAN         PRIMARY_IDENTIFIER PRIMARY_SPAN        COMP
+            1-402               DY458388.1         5-406
+            403-633             DY466682.1         361-591
+FEATURES             Location/Qualifiers
+     source          1..633
+                     /organism="Bos taurus"
+                     /mol_type="mRNA"
+                     /db_xref="taxon:9913"
+                     /chromosome="15"
+     gene            1..633
+                     /gene="HBB"
+                     /gene_synonym="GLNA1"
+                     /note="hemoglobin, beta"
+                     /db_xref="BGD:BT11614"
+                     /db_xref="GeneID:280813"
+     exon            1..138
+                     /gene="HBB"
+                     /gene_synonym="GLNA1"
+                     /inference="alignment:Splign:2.1.0"
+     CDS             53..490
+                     /gene="HBB"
+                     /gene_synonym="GLNA1"
+                     /note="beta globin; hemoglobin beta chain; globin A1"
+                     /codon_start=1
+                     /product="hemoglobin subunit beta"
+                     /protein_id="NP_776342.1"
+                     /db_xref="BGD:BT11614"
+                     /db_xref="GeneID:280813"
+                     /translation="MLTAEEKAAVTAFWGKVKVDEVGGEALGRLLVVYPWTQRFFESF
+                     GDLSTADAVMNNPKVKAHGKKVLDSFSNGMKHLDDLKGTFAALSELHCDKLHVDPENF
+                     KLLGNVLVVVLARNFGKEFTPVLQADFQKVVAGVANALAHRYH"
+     misc_feature    83..85
+                     /gene="HBB"
+                     /gene_synonym="GLNA1"
+                     /note="Phosphothreonine.
+                     /evidence=ECO:0000250|UniProtKB:P68871; propagated from
+                     UniProtKB/Swiss-Prot (P02070.1); phosphorylation site"
+     misc_feature    179..181
+                     /gene="HBB"
+                     /gene_synonym="GLNA1"
+                     /note="Phosphoserine.
+                     /evidence=ECO:0000250|UniProtKB:P68871; propagated from
+                     UniProtKB/Swiss-Prot (P02070.1); phosphorylation site"
+     misc_feature    224..226
+                     /gene="HBB"
+                     /gene_synonym="GLNA1"
+                     /note="N6-acetyllysine.
+                     /evidence=ECO:0000250|UniProtKB:P68871; propagated from
+                     UniProtKB/Swiss-Prot (P02070.1); acetylation site"
+     misc_feature    293..295
+                     /gene="HBB"
+                     /gene_synonym="GLNA1"
+                     /note="N6-acetyllysine.
+                     /evidence=ECO:0000250|UniProtKB:P68871; propagated from
+                     UniProtKB/Swiss-Prot (P02070.1); acetylation site"
+     exon            139..361
+                     /gene="HBB"
+                     /gene_synonym="GLNA1"
+                     /inference="alignment:Splign:2.1.0"
+     exon            362..615
+                     /gene="HBB"
+                     /gene_synonym="GLNA1"
+                     /inference="alignment:Splign:2.1.0"
+ORIGIN      
+        1 acacttgctt ctgacacaac cgtgttcact agcaactaca caaacagaca ccatgctgac
+       61 tgctgaggag aaggctgccg tcaccgcctt ttggggcaag gtgaaagtgg atgaagttgg
+      121 tggtgaggcc ctgggcaggc tgctggttgt ctacccctgg actcagaggt tctttgagtc
+      181 ctttggggac ttgtccactg ctgatgctgt tatgaacaac cctaaggtga aggcccatgg
+      241 caagaaggtg ctagattcct ttagtaatgg catgaagcat ctcgatgacc tcaagggcac
+      301 ctttgctgcg ctgagtgagc tgcactgtga taagctgcat gtggatcctg agaacttcaa
+      361 gctcctgggc aacgtgctag tggttgtgct ggctcgcaat tttggcaagg aattcacccc
+      421 ggtgctgcag gctgactttc agaaggtggt ggctggtgtg gccaatgccc tggcccacag
+      481 atatcattaa gctccctttc ctgctttcca ggaaaggttt tttcatcctc agagcccaaa
+      541 gattgaatat ggaaaaatta tgaagtgttt tgagcatctg gcctctgcct aataaagaca
+      601 tttattttca ttgcaaaaaa aaaaaaaaaa aaa
+//
+

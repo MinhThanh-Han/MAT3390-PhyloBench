@@ -1,0 +1,74 @@
+LOCUS       XM_002822127             658 bp    mRNA    linear   PRI 12-MAY-2026
+DEFINITION  PREDICTED: Pongo abelii hemoglobin subunit beta (HBB), mRNA.
+ACCESSION   XM_002822127
+VERSION     XM_002822127.6
+DBLINK      BioProject: PRJNA944618
+KEYWORDS    RefSeq.
+SOURCE      Pongo abelii (Sumatran orangutan)
+  ORGANISM  Pongo abelii
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Pongo.
+COMMENT     MODEL REFSEQ:  This record is predicted by automated computational
+            analysis. This record is derived from a genomic sequence
+            (NC_071994) annotated using gene prediction method: Gnomon,
+            supported by mRNA evidence.
+            Also see:
+                Documentation of NCBI's Annotation Process
+            
+            On Mar 6, 2024 this sequence version replaced XM_002822127.5.
+            
+            ##Genome-Annotation-Data-START##
+            Annotation Provider         :: NCBI RefSeq
+            Annotation Status           :: Updated annotation
+            Annotation Name             :: GCF_028885655.2-RS_2026_05
+            Annotation Pipeline         :: NCBI Eukaryotic Genome Annotation
+                                           Pipeline (EGAP)
+            Annotation Software Version :: 10.5
+            Annotation Method           :: Best-placed RefSeq; Gnomon;
+                                           cmsearch; tRNAscan-SE
+            Features Annotated          :: Gene; mRNA; CDS; ncRNA
+            Annotation Date             :: 05/11/2026
+            ##Genome-Annotation-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..658
+                     /organism="Pongo abelii"
+                     /mol_type="mRNA"
+                     /isolate="AG06213"
+                     /db_xref="taxon:9601"
+                     /chromosome="9"
+                     /sex="male"
+                     /tissue_type="fibroblast"
+     gene            1..658
+                     /gene="HBB"
+                     /note="hemoglobin subunit beta; Derived by automated
+                     computational analysis using gene prediction method:
+                     Gnomon. Supporting evidence includes similarity to: 1
+                     mRNA, 214 Proteins"
+                     /db_xref="GeneID:100438527"
+     CDS             81..524
+                     /gene="HBB"
+                     /codon_start=1
+                     /product="hemoglobin subunit beta"
+                     /protein_id="XP_002822173.1"
+                     /db_xref="GeneID:100438527"
+                     /translation="MVHLTPEEKSAVTALWGKVNVDEVGGEALGRLLVVYPWTQRFFE
+                     SFGDLSTPDAVMGNPKVKAHGKKVLGAFSDGLAHLDNLKGTFAKLSELHCDKLHVDPE
+                     NFRLLGNVLVCVLAHHFGKEFTPQVQAAYQKVVAGVANALAHKYH"
+     polyA_site      658
+                     /gene="HBB"
+                     /experiment="COORDINATES: polyA evidence [ECO:0006239]"
+ORIGIN      
+        1 taaaagttag ggcagagcca tctattgctt acatttgctt ctgacacaac tgtgttcact
+       61 agcaacctca aacagacacc atggtgcacc tgactcctga ggagaagtct gctgttactg
+      121 ccctgtgggg caaggtgaac gtggatgaag ttggtggtga ggccctgggc aggctgctgg
+      181 tggtctaccc ttggacccag aggttctttg agtcctttgg ggatctgtcc actcctgatg
+      241 ctgttatggg caaccctaag gtgaaggctc atggcaagaa agtgctcggt gcctttagtg
+      301 atggcctggc tcacctggac aacctcaagg gcacctttgc caagctgagt gagctgcact
+      361 gtgacaagct gcacgtggat cctgagaact tcaggctcct gggcaatgtg ctggtctgtg
+      421 tgctggccca tcactttggc aaagaattca ccccgcaagt gcaggctgcc tatcagaaag
+      481 tggtggctgg tgtggctaat gccctggccc acaagtacca ctaagctcgc tttcttgctg
+      541 tccaatttgt attataggtt cctttgttcc ctaagtccaa ctactaaact gggggatatt
+      601 atgaagggcc ttgagcatct ggattctgcc taataaaaaa catttatttt cattgcaa
+//
+

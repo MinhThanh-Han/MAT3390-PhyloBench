@@ -1,0 +1,42 @@
+{
+  "project": "Distance-based phylogeny of primates: NJ vs Fitch-Margoliash (M1 data collection)",
+  "genes": {
+    "MT-CYB": {
+      "source": "mito",
+      "feature_type": "CDS",
+      "gene_aliases": ["CYTB", "CYB", "MT-CYB", "COB", "CYT B"],
+      "products": ["cytochrome b"],
+      "expected_length": [1100, 1200]
+    },
+    "COI": {
+      "source": "mito",
+      "feature_type": "CDS",
+      "gene_aliases": ["COX1", "COI", "MT-CO1", "COXI", "CO1"],
+      "products": ["cytochrome c oxidase subunit i", "cytochrome c oxidase subunit 1"],
+      "expected_length": [1500, 1600]
+    },
+    "16S": {
+      "source": "mito",
+      "feature_type": "rRNA",
+      "gene_aliases": ["RNR2", "MT-RNR2", "RRNL", "16S", "16S RRNA"],
+      "products": ["16s ribosomal rna", "l-rrna", "large subunit ribosomal rna", "16s rrna"],
+      "expected_length": [1500, 1700]
+    },
+    "HBB": {
+      "source": "nuclear",
+      "feature_type": "CDS",
+      "gene_aliases": ["HBB"],
+      "products": ["hemoglobin subunit beta", "hemoglobin beta"],
+      "human_gene_id": 3043,
+      "expected_length": [438, 450]
+    }
+  },
+  "taxa": [
+    {"label": "Homo_sap", "organism": "Homo sapiens",        "common_name": "Nguoi",            "role": "ingroup",  "mito_accession": "NC_012920.1"},
+    {"label": "Pan_tro",  "organism": "Pan troglodytes",     "common_name": "Tinh tinh",        "role": "ingroup",  "mito_accession": "NC_001643.1"},
+    {"label": "Gor_gor",  "organism": "Gorilla gorilla",     "common_name": "Gorilla",          "role": "ingroup",  "mito_accession": "NC_011120.1"},
+    {"label": "Pon_abe",  "organism": "Pongo abelii",        "common_name": "Duoi uoi Sumatra", "role": "ingroup",  "mito_accession": "NC_002083.1"},
+    {"label": "Mac_mul",  "organism": "Macaca mulatta",      "common_name": "Khi vang",         "role": "ingroup",  "mito_accession": "NC_005943.1"},
+    {"label": "Bos_tau",  "organism": "Bos taurus",          "common_name": "Bo (outgroup)",    "role": "outgroup", "mito_accession": "NC_006853.1"}
+  ]
+}

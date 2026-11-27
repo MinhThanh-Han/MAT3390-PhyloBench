@@ -1,0 +1,78 @@
+LOCUS       XM_508242                639 bp    mRNA    linear   PRI 22-MAY-2026
+DEFINITION  PREDICTED: Pan troglodytes hemoglobin subunit beta (HBB), mRNA.
+ACCESSION   XM_508242
+VERSION     XM_508242.5
+DBLINK      BioProject: PRJNA945513
+KEYWORDS    RefSeq.
+SOURCE      Pan troglodytes (chimpanzee)
+  ORGANISM  Pan troglodytes
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Pan.
+COMMENT     MODEL REFSEQ:  This record is predicted by automated computational
+            analysis. This record is derived from a genomic sequence
+            (NC_072407) annotated using gene prediction method: Gnomon,
+            supported by mRNA evidence.
+            Also see:
+                Documentation of NCBI's Annotation Process
+            
+            On Mar 28, 2023 this sequence version replaced XM_508242.4.
+            
+            ##Genome-Annotation-Data-START##
+            Annotation Provider         :: NCBI RefSeq
+            Annotation Status           :: Updated annotation
+            Annotation Name             :: GCF_028858775.2-RS_2026_05
+            Annotation Pipeline         :: NCBI Eukaryotic Genome Annotation
+                                           Pipeline (EGAP)
+            Annotation Software Version :: 10.5
+            Annotation Method           :: Best-placed RefSeq; Gnomon;
+                                           cmsearch; tRNAscan-SE
+            Features Annotated          :: Gene; mRNA; CDS; ncRNA
+            Annotation Date             :: 05/20/2026
+            ##Genome-Annotation-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..639
+                     /organism="Pan troglodytes"
+                     /mol_type="mRNA"
+                     /isolate="AG18354"
+                     /db_xref="taxon:9598"
+                     /chromosome="9"
+                     /sex="male"
+                     /cell_line="AG18354"
+                     /cell_type="lymphoblastoid"
+                     /tissue_type="blood"
+     gene            1..639
+                     /gene="HBB"
+                     /note="hemoglobin subunit beta; Derived by automated
+                     computational analysis using gene prediction method:
+                     Gnomon. Supporting evidence includes similarity to: 3
+                     mRNAs, 7 long SRA reads, 169 Proteins"
+                     /db_xref="GeneID:450978"
+                     /db_xref="VGNC:VGNC:3255"
+     CDS             62..505
+                     /gene="HBB"
+                     /codon_start=1
+                     /product="hemoglobin subunit beta"
+                     /protein_id="XP_508242.1"
+                     /db_xref="GeneID:450978"
+                     /db_xref="VGNC:VGNC:3255"
+                     /translation="MVHLTPEEKSAVTALWGKVNVDEVGGEALGRLLVVYPWTQRFFE
+                     SFGDLSTPDAVMGNPKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSELHCDKLHVDPE
+                     NFRLLGNVLVCVLAHHFGKEFTPPVQAAYQKVVAGVANALAHKYH"
+     polyA_site      639
+                     /gene="HBB"
+                     /experiment="COORDINATES: polyA evidence [ECO:0006239]"
+ORIGIN      
+        1 atctattgct tacatttgct tctgacacaa ctgtgttcac tagcaacctc aaacagacac
+       61 catggtgcac ctgactcctg aggagaagtc tgccgttact gccctgtggg gcaaggtgaa
+      121 cgtggatgaa gttggtggtg aggccctggg caggctgctg gtggtctacc cttggaccca
+      181 gaggttcttt gagtcctttg gggatctgtc cactcctgat gctgttatgg gcaaccctaa
+      241 ggtgaaggct catggcaaga aagtgctcgg tgcctttagt gatggcctgg ctcacctgga
+      301 caacctcaag ggcacctttg ccacactgag tgagctgcac tgtgacaagc tgcacgtgga
+      361 tcctgagaac ttcaggctcc tgggcaacgt gctggtctgt gtgctggccc atcactttgg
+      421 caaagaattc accccaccag tgcaggctgc ctatcagaaa gtggtggctg gtgtggctaa
+      481 tgccctggcc cacaagtatc actaagctcg ctttcttgct gtccaatttc tattaaaggt
+      541 tcctttgttc cctaagtcca actactaaac tgggggatat tatgaagggc cttgagcatc
+      601 tggattctgc ctaataaaaa acatttattt tcattgcaa
+//
+

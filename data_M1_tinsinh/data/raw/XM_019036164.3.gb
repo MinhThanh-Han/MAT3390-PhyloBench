@@ -1,0 +1,76 @@
+LOCUS       XM_019036164             638 bp    mRNA    linear   PRI 03-APR-2025
+DEFINITION  PREDICTED: Gorilla gorilla gorilla hemoglobin subunit beta
+            (LOC101126932), mRNA.
+ACCESSION   XM_019036164
+VERSION     XM_019036164.3
+DBLINK      BioProject: PRJNA953048
+KEYWORDS    RefSeq.
+SOURCE      Gorilla gorilla gorilla (western lowland gorilla)
+  ORGANISM  Gorilla gorilla gorilla
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Gorilla.
+COMMENT     MODEL REFSEQ:  This record is predicted by automated computational
+            analysis. This record is derived from a genomic sequence
+            (NC_073233) annotated using gene prediction method: Gnomon,
+            supported by mRNA evidence.
+            Also see:
+                Documentation of NCBI's Annotation Process
+            
+            On Mar 7, 2024 this sequence version replaced XM_019036164.2.
+            
+            ##Genome-Annotation-Data-START##
+            Annotation Provider         :: NCBI RefSeq
+            Annotation Status           :: Updated annotation
+            Annotation Name             :: GCF_029281585.2-RS_2025_04
+            Annotation Pipeline         :: NCBI eukaryotic genome annotation
+                                           pipeline
+            Annotation Software Version :: 10.3
+            Annotation Method           :: Best-placed RefSeq; Gnomon;
+                                           cmsearch; tRNAscan-SE
+            Features Annotated          :: Gene; mRNA; CDS; ncRNA
+            Annotation Date             :: 04/02/2025
+            ##Genome-Annotation-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..638
+                     /organism="Gorilla gorilla gorilla"
+                     /mol_type="mRNA"
+                     /isolate="KB3781"
+                     /db_xref="taxon:9595"
+                     /chromosome="9"
+                     /sex="male"
+                     /tissue_type="Fibroblast"
+                     /dev_stage="Mature"
+     gene            1..638
+                     /gene="LOC101126932"
+                     /note="hemoglobin subunit beta; Derived by automated
+                     computational analysis using gene prediction method:
+                     Gnomon. Supporting evidence includes similarity to: 1
+                     mRNA, 174 Proteins"
+                     /db_xref="GeneID:101126932"
+     CDS             61..504
+                     /gene="LOC101126932"
+                     /codon_start=1
+                     /product="hemoglobin subunit beta"
+                     /protein_id="XP_018891709.1"
+                     /db_xref="GeneID:101126932"
+                     /translation="MVHLTPEEKSAVTALWGKVNVDEVGGEALGRLLVVYPWTQRFFE
+                     SFGDLSTPDAVMGNPKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSELHCDKLHVDPE
+                     NFKLLGNVLVCVLAHHFGKEFTPPVQAAYQKVVAGVANALAHKYH"
+     polyA_site      638
+                     /gene="LOC101126932"
+                     /experiment="COORDINATES: polyA evidence [ECO:0006239]"
+ORIGIN      
+        1 tctattgctt acatttgctt ctgacacaac tgtgttcact agcaacctca aacagacacc
+       61 atggtgcacc tgactcctga ggagaagtct gccgttactg ccctgtgggg caaggtgaac
+      121 gtggatgaag ttggtggtga ggccctgggc aggctgctgg tggtctaccc ttggacccag
+      181 aggttctttg agtcctttgg ggatctgtcc actcctgatg ctgttatggg caaccctaag
+      241 gtgaaggctc atggcaagaa agtgctcggt gcctttagtg atggcctggc tcacctggac
+      301 aacctcaagg gcacctttgc cacactgagt gagctgcact gtgacaagct gcacgtggat
+      361 cctgagaact tcaagctcct gggcaatgtg ctggtctgtg tgctggccca tcactttggc
+      421 aaagaattca ccccaccagt gcaggctgcc tatcagaaag tggtggctgg tgtggctaat
+      481 gccctggccc acaagtatca ctaagctcgc tttcttgctg tccaatttct attaaaggtt
+      541 cctttgttcc ctaagtccaa ccactaaact gggggatatt atgaagggcc ttgagcatct
+      601 ggattctgcc taataaaaaa catttatttt catggcaa
+//
+

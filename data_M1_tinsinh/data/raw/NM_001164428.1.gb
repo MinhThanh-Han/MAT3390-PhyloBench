@@ -1,0 +1,78 @@
+LOCUS       NM_001164428             471 bp    mRNA    linear   PRI 29-DEC-2025
+DEFINITION  Macaca mulatta hemoglobin subunit beta (HBB), mRNA.
+ACCESSION   NM_001164428 XM_001111709
+VERSION     NM_001164428.1
+KEYWORDS    RefSeq.
+SOURCE      Macaca mulatta (Rhesus monkey)
+  ORGANISM  Macaca mulatta
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Cercopithecidae; Cercopithecinae; Macaca.
+REFERENCE   1  (bases 1 to 471)
+  AUTHORS   Bosinger,S.E., Li,Q., Gordon,S.N., Klatt,N.R., Duan,L., Xu,L.,
+            Francella,N., Sidahmed,A., Smith,A.J., Cramer,E.M., Zeng,M.,
+            Masopust,D., Carlis,J.V., Ran,L., Vanderford,T.H., Paiardini,M.,
+            Isett,R.B., Baldwin,D.A., Else,J.G., Staprans,S.I., Silvestri,G.,
+            Haase,A.T. and Kelvin,D.J.
+  TITLE     Global genomic analysis reveals rapid control of a robust innate
+            response in SIV-infected sooty mangabeys
+  JOURNAL   J Clin Invest 119 (12), 3556-3572 (2009)
+   PUBMED   19959874
+COMMENT     PROVISIONAL REFSEQ: This record has not yet been subject to final
+            NCBI review. The reference sequence was derived from GQ205391.1.
+            
+            On Aug 27, 2009 this sequence version replaced XM_001111709.1.
+            
+            ##Evidence-Data-START##
+            Transcript exon combination :: GQ205391.1, CB555678.1 [ECO:0000332]
+            RNAseq introns              :: single sample supports all introns
+                                           SAMN05799251, SAMN05799255
+                                           [ECO:0000348]
+            ##Evidence-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..471
+                     /organism="Macaca mulatta"
+                     /mol_type="mRNA"
+                     /db_xref="taxon:9544"
+                     /chromosome="14"
+                     /map="14"
+     gene            1..471
+                     /gene="HBB"
+                     /gene_synonym="GLNA1"
+                     /note="hemoglobin subunit beta"
+                     /db_xref="GeneID:715559"
+     exon            1..101
+                     /gene="HBB"
+                     /gene_synonym="GLNA1"
+                     /inference="alignment:Splign:2.1.0"
+     CDS             10..453
+                     /gene="HBB"
+                     /gene_synonym="GLNA1"
+                     /note="globin, beta; hemoglobin, beta; Beta-globin;
+                     Hemoglobin beta chain; globin A1"
+                     /codon_start=1
+                     /product="hemoglobin subunit beta"
+                     /protein_id="NP_001157900.1"
+                     /db_xref="GeneID:715559"
+                     /translation="MVHLTPEEKTAVTTLWGKVNVDEVGGEALGRLLVVYPWTQRFFD
+                     SFGDLSSPDAVMGNPKVKAHGKKVLGAFSDGLNHLDNLKGTFAQLSELHCDKLHVDPE
+                     NFKLLGNVLVCVLAHHFGKEFTPQVQAAYQKVVAGVANALAHKYH"
+     exon            102..324
+                     /gene="HBB"
+                     /gene_synonym="GLNA1"
+                     /inference="alignment:Splign:2.1.0"
+     exon            325..471
+                     /gene="HBB"
+                     /gene_synonym="GLNA1"
+                     /inference="alignment:Splign:2.1.0"
+ORIGIN      
+        1 acagacacca tggtgcatct gactcctgag gagaagactg ccgttaccac cctgtggggc
+       61 aaggtgaacg tggatgaagt tggtggtgag gccctgggca ggctgctggt ggtctaccct
+      121 tggacccaga ggttctttga ttcctttggg gatctgtcct ctcctgatgc tgttatgggc
+      181 aaccctaagg tgaaggctca tggcaagaaa gtgcttggtg cctttagtga tggcctgaat
+      241 cacctggaca acctcaaggg cacctttgcc cagctcagtg agctgcactg tgacaagctg
+      301 catgtggatc ctgagaactt caagctcctg ggcaacgtgc tggtgtgtgt gctggcccat
+      361 cactttggca aagaattcac cccgcaagtg caggctgcct atcagaaagt ggtggctggt
+      421 gtggctaatg ccctggccca caagtaccac taagctcact ttcttgctgt c
+//
+

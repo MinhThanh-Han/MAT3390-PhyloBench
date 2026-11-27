@@ -1,0 +1,111 @@
+{
+  "genes": {
+    "MT-CYB": {
+      "Homo_sap": {
+        "accession": "NC_012920.1",
+        "gene_id": ""
+      },
+      "Pan_tro": {
+        "accession": "NC_001643.1",
+        "gene_id": ""
+      },
+      "Gor_gor": {
+        "accession": "NC_011120.1",
+        "gene_id": ""
+      },
+      "Pon_abe": {
+        "accession": "NC_002083.1",
+        "gene_id": ""
+      },
+      "Mac_mul": {
+        "accession": "NC_005943.1",
+        "gene_id": ""
+      },
+      "Bos_tau": {
+        "accession": "NC_006853.1",
+        "gene_id": ""
+      }
+    },
+    "COI": {
+      "Homo_sap": {
+        "accession": "NC_012920.1",
+        "gene_id": ""
+      },
+      "Pan_tro": {
+        "accession": "NC_001643.1",
+        "gene_id": ""
+      },
+      "Gor_gor": {
+        "accession": "NC_011120.1",
+        "gene_id": ""
+      },
+      "Pon_abe": {
+        "accession": "NC_002083.1",
+        "gene_id": ""
+      },
+      "Mac_mul": {
+        "accession": "NC_005943.1",
+        "gene_id": ""
+      },
+      "Bos_tau": {
+        "accession": "NC_006853.1",
+        "gene_id": ""
+      }
+    },
+    "16S": {
+      "Homo_sap": {
+        "accession": "NC_012920.1",
+        "gene_id": ""
+      },
+      "Pan_tro": {
+        "accession": "NC_001643.1",
+        "gene_id": ""
+      },
+      "Gor_gor": {
+        "accession": "NC_011120.1",
+        "gene_id": ""
+      },
+      "Pon_abe": {
+        "accession": "NC_002083.1",
+        "gene_id": ""
+      },
+      "Mac_mul": {
+        "accession": "NC_005943.1",
+        "gene_id": ""
+      },
+      "Bos_tau": {
+        "accession": "NC_006853.1",
+        "gene_id": ""
+      }
+    },
+    "HBB": {
+      "Homo_sap": {
+        "accession": "NM_000518.5",
+        "gene_id": "3043"
+      },
+      "Pan_tro": {
+        "accession": "XM_508242.5",
+        "gene_id": "450978"
+      },
+      "Gor_gor": {
+        "accession": "XM_019036164.3",
+        "gene_id": "101126932"
+      },
+      "Pon_abe": {
+        "accession": "XM_002822127.6",
+        "gene_id": "100438527"
+      },
+      "Mac_mul": {
+        "accession": "NM_001164428.1",
+        "gene_id": "715559"
+      },
+      "Bos_tau": {
+        "accession": "NM_173917.2",
+        "gene_id": "280813"
+      }
+    }
+  },
+  "created_utc": "2026-11-27T09:13:31+00:00",
+  "script_version": "1.0.0",
+  "biopython": "1.88"
+}
