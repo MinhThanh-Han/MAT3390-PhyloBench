@@ -1,0 +1,25 @@
+gene	model	gap_mode	status	min_d	closest_pair	max_d	farthest_pair	message
+MT-CYB	p	complete	OK	0.115789	Homo_sap-Pan_tro	0.285965	Pon_abe-Bos_tau	
+MT-CYB	jc69	complete	OK	0.125769	Homo_sap-Pan_tro	0.360085	Pon_abe-Bos_tau	
+MT-CYB	k2p	complete	OK	0.130818	Homo_sap-Pan_tro	0.364498	Pon_abe-Bos_tau	
+MT-CYB	p	pairwise	OK	0.115688	Homo_sap-Pan_tro	0.285965	Pon_abe-Bos_tau	
+MT-CYB	jc69	pairwise	OK	0.125649	Homo_sap-Pan_tro	0.360085	Pon_abe-Bos_tau	
+MT-CYB	k2p	pairwise	OK	0.130688	Homo_sap-Pan_tro	0.364498	Pon_abe-Bos_tau	
+COI	p	complete	OK	0.087183	Homo_sap-Pan_tro	0.225764	Pon_abe-Bos_tau	
+COI	jc69	complete	OK	0.092681	Homo_sap-Pan_tro	0.268599	Pon_abe-Bos_tau	
+COI	k2p	complete	OK	0.095403	Homo_sap-Pan_tro	0.273225	Pon_abe-Bos_tau	
+COI	p	pairwise	OK	0.0869	Homo_sap-Pan_tro	0.227184	Pon_abe-Bos_tau	
+COI	jc69	pairwise	OK	0.092361	Homo_sap-Pan_tro	0.270633	Pon_abe-Bos_tau	
+COI	k2p	pairwise	OK	0.095063	Homo_sap-Pan_tro	0.275307	Pon_abe-Bos_tau	
+16S	p	complete	OK	0.051365	Homo_sap-Pan_tro	0.236021	Mac_mul-Bos_tau	
+16S	jc69	complete	OK	0.053209	Homo_sap-Pan_tro	0.283418	Mac_mul-Bos_tau	
+16S	k2p	complete	OK	0.053893	Homo_sap-Pan_tro	0.28519	Mac_mul-Bos_tau	
+16S	p	pairwise	OK	0.053915	Homo_sap-Pan_tro	0.236706	Mac_mul-Bos_tau	
+16S	jc69	pairwise	OK	0.055951	Homo_sap-Pan_tro	0.284418	Mac_mul-Bos_tau	
+16S	k2p	pairwise	OK	0.056728	Homo_sap-Pan_tro	0.286141	Mac_mul-Bos_tau	
+HBB	p	complete	OK	0.0	Homo_sap-Pan_tro	0.134703	Pon_abe-Bos_tau	
+HBB	jc69	complete	OK	0.0	Homo_sap-Pan_tro	0.148476	Pon_abe-Bos_tau	
+HBB	k2p	complete	OK	0.0	Homo_sap-Pan_tro	0.150171	Pon_abe-Bos_tau	
+HBB	p	pairwise	OK	0.002252	Homo_sap-Pan_tro	0.134703	Pon_abe-Bos_tau	
+HBB	jc69	pairwise	OK	0.002256	Homo_sap-Pan_tro	0.148476	Pon_abe-Bos_tau	
+HBB	k2p	pairwise	OK	0.002257	Homo_sap-Pan_tro	0.150171	Pon_abe-Bos_tau	
