@@ -467,8 +467,9 @@ def plot_rooted_tree(
 
     xs = [xy[0] for xy in coords.values()]
     min_x, max_x = min(xs), max(xs)
-    span_x = max(max_x - min_x, 1.0)
-    label_pad = span_x * 0.02
+    raw_span_x = max_x - min_x
+    span_x = raw_span_x if raw_span_x > 1e-12 else 1.0
+    label_pad = span_x * 0.022
 
     def draw_node(node: TreeNode) -> None:
         px, py = coords[id(node)]
@@ -497,9 +498,11 @@ def plot_rooted_tree(
                         cy + 0.08,
                         _format_length(child.branch_length, 4),
                         fontsize=max(font_size - 2, 7),
-                        color="#6b7280",
+                        color="#4b5563",
                         ha="center",
                         va="bottom",
+                        zorder=4,
+                        bbox=dict(facecolor="white", edgecolor="none", alpha=0.82, pad=0.4),
                     )
                 draw_node(child)
         else:
@@ -519,7 +522,7 @@ def plot_rooted_tree(
     draw_node(root)
 
     max_label_len = max(len(name) for name in leaf_order)
-    right_pad = span_x * (0.14 + 0.015 * max_label_len)
+    right_pad = span_x * (0.18 + 0.018 * max_label_len)
 
     ax.set_xlim(min_x - span_x * 0.06, max_x + right_pad)
     ax.set_ylim(-0.6, n_leaves - 0.4)
@@ -593,6 +596,12 @@ def plot_unrooted_tree(
     leaf_angles: dict[int, float] = {}
     drawn_edges: list[tuple[int, int, float | None, float]] = []
 
+    max_raw_len = max(
+        (abs(edge_len) for nbrs in adj.values() for edge_len in nbrs.values() if edge_len is not None),
+        default=0.0,
+    )
+    min_draw_len = max_raw_len * 0.06 if max_raw_len > 1e-12 else 0.02
+
     def layout_equal_angle(
         u: int, parent: int | None, angle_start: float, angle_span: float
     ) -> None:
@@ -609,7 +618,7 @@ def plot_unrooted_tree(
             mid_angle = cursor + 0.5 * wedge
 
             raw_len = adj[u][v]
-            draw_len = 1.0 if raw_len is None else max(abs(raw_len), 0.02)
+            draw_len = 1.0 if raw_len is None else max(abs(raw_len), min_draw_len)
             vx = ux + draw_len * math.cos(mid_angle)
             vy = uy + draw_len * math.sin(mid_angle)
             positions[v] = (vx, vy)
@@ -624,27 +633,30 @@ def plot_unrooted_tree(
 
     xs_all = [p[0] for p in positions.values()]
     ys_all = [p[1] for p in positions.values()]
-    span = max(max(xs_all) - min(xs_all), max(ys_all) - min(ys_all), 1.0)
-    length_offset = 0.022 * span
-    label_offset = 0.04 * span
+    raw_span = max(max(xs_all) - min(xs_all), max(ys_all) - min(ys_all))
+    span = raw_span if raw_span > 1e-12 else 1.0
+    label_offset = 0.048 * span
 
-    for u, v, raw_len, angle in drawn_edges:
+    def _pt_seg_dist(px: float, py: float, x1: float, y1: float, x2: float, y2: float) -> float:
+        dx, dy = x2 - x1, y2 - y1
+        l2 = dx * dx + dy * dy
+        if l2 <= 1e-24:
+            return math.hypot(px - x1, py - y1)
+        t = max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / l2))
+        return math.hypot(px - (x1 + t * dx), py - (y1 + t * dy))
+
+    segments = [
+        (positions[u][0], positions[u][1], positions[v][0], positions[v][1])
+        for u, v, _, _ in drawn_edges
+    ]
+
+    for u, v, _, _ in drawn_edges:
         ux, uy = positions[u]
         vx, vy = positions[v]
-        ax.plot([ux, vx], [uy, vy], color=branch_color, lw=1.6, zorder=1)
-        if show_branch_lengths and raw_len is not None:
-            mx, my = 0.5 * (ux + vx), 0.5 * (uy + vy)
-            nx, ny = -math.sin(angle), math.cos(angle)
-            ax.text(
-                mx + length_offset * nx,
-                my + length_offset * ny,
-                _format_length(raw_len, 4),
-                fontsize=max(font_size - 2, 7),
-                color="#6b7280",
-                ha="center",
-                va="center",
-            )
+        ax.plot([ux, vx], [uy, vy], color=branch_color, lw=1.6, zorder=2)
 
+    # Luu vi tri nhan la (uoc luong tam chu) de tranh chong chu len ten loai
+    occupied_boxes: list[tuple[float, float, float, float]] = []  # (cx, cy, half_w, half_h)
     for lid in leaf_id_set:
         lx, ly = positions[lid]
         angle = leaf_angles.get(lid, 0.0)
@@ -652,27 +664,196 @@ def plot_unrooted_tree(
         name = labels[lid] or ""
         is_out = outgroup is not None and name == outgroup
         ax.scatter([lx], [ly], color=outgroup_color if is_out else branch_color, s=24, zorder=3)
+        tx = lx + label_offset * cos_a
+        ty = ly + label_offset * sin_a
+        ha = "left" if cos_a >= 0 else "right"
+        va = "bottom" if sin_a >= 0.25 else ("top" if sin_a <= -0.25 else "center")
         ax.text(
-            lx + label_offset * cos_a,
-            ly + label_offset * sin_a,
+            tx,
+            ty,
             name,
             fontsize=font_size,
             fontweight="bold" if is_out else "normal",
             color=outgroup_color if is_out else "#111827",
-            ha="left" if cos_a >= 0 else "right",
-            va="bottom" if sin_a >= 0.25 else ("top" if sin_a <= -0.25 else "center"),
+            ha=ha,
+            va=va,
+            zorder=4,
         )
+        est_w = max(0.08 * span, 0.018 * span * len(name))
+        est_h = 0.055 * span
+        cx = tx + (0.5 * est_w if ha == "left" else -0.5 * est_w)
+        cy = ty + (0.5 * est_h if va == "bottom" else (-0.5 * est_h if va == "top" else 0.0))
+        occupied_boxes.append((cx, cy, 0.55 * est_w, 0.65 * est_h))
 
-    pad = 0.24 * span
-    ax.set_xlim(min(xs_all) - pad, max(xs_all) + pad)
-    ax.set_ylim(min(ys_all) - pad, max(ys_all) + pad)
+    extra_xs: list[float] = []
+    extra_ys: list[float] = []
+
+    if show_branch_lengths:
+        lbl_fontsize = max(font_size - 2, 7)
+
+        def _box_clearance(cx: float, cy: float, hw: float, hh: float) -> float:
+            best = float("inf")
+            for ox, oy, ohw, ohh in occupied_boxes:
+                dx = abs(cx - ox) - (hw + ohw)
+                dy = abs(cy - oy) - (hh + ohh)
+                if dx < 0 and dy < 0:
+                    # Overlap: tra ve gia tri am ty le dien tich / do chong
+                    d = max(dx, dy)
+                else:
+                    d = math.hypot(max(dx, 0.0), max(dy, 0.0))
+                if d < best:
+                    best = d
+            return best
+
+        def _seg_clearance(cx: float, cy: float, skip_idx: int | None = None) -> float:
+            best = float("inf")
+            for idx, (x1, y1, x2, y2) in enumerate(segments):
+                if idx == skip_idx:
+                    continue
+                d = _pt_seg_dist(cx, cy, x1, y1, x2, y2)
+                if d < best:
+                    best = d
+            return best
+
+        def _leader_crossings(mx: float, my: float, cx: float, cy: float, skip_idx: int) -> int:
+            def _orient(ax0: float, ay0: float, bx0: float, by0: float, px0: float, py0: float) -> float:
+                return (bx0 - ax0) * (py0 - ay0) - (by0 - ay0) * (px0 - ax0)
+
+            count = 0
+            for s_idx, (x1, y1, x2, y2) in enumerate(segments):
+                if s_idx == skip_idx:
+                    continue
+                o1 = _orient(mx, my, cx, cy, x1, y1)
+                o2 = _orient(mx, my, cx, cy, x2, y2)
+                o3 = _orient(x1, y1, x2, y2, mx, my)
+                o4 = _orient(x1, y1, x2, y2, cx, cy)
+                if (o1 * o2 < 0.0) and (o3 * o4 < 0.0):
+                    count += 1
+            return count
+
+        # Sap xep nhanh dai truoc, nhanh ngan sau de nhanh dai dat song song sat nhanh
+        indexed_edges = [
+            (
+                idx,
+                u,
+                v,
+                raw_len,
+                angle,
+                math.hypot(positions[v][0] - positions[u][0], positions[v][1] - positions[u][1]),
+            )
+            for idx, (u, v, raw_len, angle) in enumerate(drawn_edges)
+            if raw_len is not None
+        ]
+        indexed_edges.sort(key=lambda item: item[5], reverse=True)
+
+        for idx, u, v, raw_len, angle, seg_len in indexed_edges:
+            ux, uy = positions[u]
+            vx, vy = positions[v]
+            mx, my = 0.5 * (ux + vx), 0.5 * (uy + vy)
+            lbl = _format_length(raw_len, 4)
+            hw = max(0.055 * span, 0.0125 * span * len(lbl))
+            hh = 0.032 * span
+
+            if seg_len >= 0.16 * span:
+                deg = math.degrees(angle) % 360.0
+                rot = deg - 180.0 if 90.0 < deg <= 270.0 else (deg - 360.0 if deg > 270.0 else deg)
+                rad = math.radians(rot)
+                nx, ny = -math.sin(rad), math.cos(rad)
+                off = 0.018 * span
+                # Chon phia tren (+1) hay duoi (-1) thoang hon
+                best_side = 1.0
+                best_score = -1e9
+                for side in (1.0, -1.0):
+                    cx = mx + side * (off + 0.5 * hh) * nx
+                    cy = my + side * (off + 0.5 * hh) * ny
+                    sc = min(_seg_clearance(cx, cy, skip_idx=idx), _box_clearance(cx, cy, hw, hh))
+                    if sc > best_score:
+                        best_score = sc
+                        best_side = side
+
+                tx = mx + best_side * off * nx
+                ty = my + best_side * off * ny
+                ax.text(
+                    tx,
+                    ty,
+                    lbl,
+                    fontsize=lbl_fontsize,
+                    color="#4b5563",
+                    ha="center",
+                    va="bottom" if best_side > 0 else "top",
+                    rotation=rot,
+                    rotation_mode="anchor",
+                    zorder=5,
+                    bbox=dict(facecolor="white", edgecolor="none", alpha=0.78, pad=0.3),
+                )
+                cx = mx + best_side * (off + 0.5 * hh) * nx
+                cy = my + best_side * (off + 0.5 * hh) * ny
+                occupied_boxes.append((cx, cy, hw, hh))
+            else:
+                # Nhanh ngan / nhanh trung tam: tim khoang trong thoang nhat va ve duong chi manh
+                best_pos = (mx, my + 0.12 * span)
+                best_score = -1e9
+                for r_mult in (0.11, 0.17, 0.24, 0.32, 0.40):
+                    r = r_mult * span
+                    for k in range(36):
+                        th = 2.0 * math.pi * k / 36.0
+                        cx = mx + r * math.cos(th)
+                        cy = my + r * math.sin(th)
+                        seg_c = _seg_clearance(cx, cy)
+                        box_c = _box_clearance(cx, cy, hw * 1.15, hh * 1.25)
+                        crossings = _leader_crossings(mx, my, cx, cy, skip_idx=idx)
+                        pen = -crossings * (0.25 * span)
+                        if seg_c < 0.055 * span:
+                            pen -= (0.055 * span - seg_c) * 12.0
+                        if box_c < 0.015 * span:
+                            pen -= (0.015 * span - box_c) * 18.0
+                        score = min(seg_c, 0.12 * span) + min(box_c, 0.12 * span) + pen - 0.35 * r
+                        if score > best_score:
+                            best_score = score
+                            best_pos = (cx, cy)
+
+                tx, ty = best_pos
+                ax.annotate(
+                    lbl,
+                    xy=(mx, my),
+                    xytext=(tx, ty),
+                    fontsize=lbl_fontsize,
+                    color="#374151",
+                    ha="center",
+                    va="center",
+                    zorder=6,
+                    bbox=dict(
+                        boxstyle="round,pad=0.18",
+                        facecolor="white",
+                        edgecolor="#cbd5e1",
+                        lw=0.75,
+                        alpha=0.96,
+                    ),
+                    arrowprops=dict(
+                        arrowstyle="-",
+                        color="#94a3b8",
+                        lw=0.85,
+                        shrinkA=3,
+                        shrinkB=1.5,
+                    ),
+                )
+                occupied_boxes.append((tx, ty, hw * 1.15, hh * 1.25))
+                extra_xs.extend([tx - hw, tx + hw])
+                extra_ys.extend([ty - hh, ty + hh])
+
+    all_xs = xs_all + extra_xs
+    all_ys = ys_all + extra_ys
+    pad = 0.28 * span
+    ax.set_xlim(min(all_xs) - pad, max(all_xs) + pad)
+    ax.set_ylim(min(all_ys) - pad, max(all_ys) + pad)
     ax.set_aspect("equal")
     ax.axis("off")
 
     if use_lengths:
-        bar_len = round(span * 0.15, 3) or 0.1
-        bx0 = min(xs_all) - pad * 0.65
-        by0 = min(ys_all) - pad * 0.72
+        raw_bar = span * 0.18
+        bar_len = float(f"{raw_bar:.1g}") if raw_bar > 0 else 0.1
+        bx0 = min(all_xs) - pad * 0.65
+        by0 = min(all_ys) - pad * 0.72
         ax.plot([bx0, bx0 + bar_len], [by0, by0], color="#374151", lw=2.0)
         ax.text(
             bx0 + 0.5 * bar_len,
