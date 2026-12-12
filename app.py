@@ -551,27 +551,89 @@ with tab2:
         st.pyplot(fig_r)
         plt.close(fig_r)
 
-    with st.expander("🏆 Top 10 cây FM (trong 105 cây) & Nhật ký vòng Q của NJ"):
-        best_e = cw["fm_top"][0].e_fm
+    with st.expander("🏆 Top 10 cây tốt nhất trong 105 cây của FM (M5)"):
+        top_mode = st.radio(
+            "Chế độ xếp hạng FM",
+            ("FM-NNLS (không nhánh âm – khuyên dùng)", "FM-WLS (không ràng buộc)"),
+            horizontal=True,
+            key="top10_mode",
+        )
+        top_list = cn["fm_top"] if "NNLS" in top_mode else cw["fm_top"]
+        best_e = top_list[0].e_fm
         top_df = pd.DataFrame(
             [
                 {
-                    "Hạng": rank,
-                    "RF": f"{robinson_foulds(tr, REF_TREE_6)['rf']}/6",
+                    "Hạng": f"#{rank}",
+                    "RF vs chuẩn": f"{robinson_foulds(tr, REF_TREE_6)['rf']}/6",
                     "E_FM": tr.e_fm,
-                    "ΔE_FM": tr.e_fm - best_e,
+                    "Hơn hạng #1": tr.e_fm - best_e,
                     "%SD": tr.percent_sd,
-                    "Newick": tr.newick,
+                    "Nhánh âm": tr.n_negative_branches,
                 }
-                for rank, tr in enumerate(cw["fm_top"], 1)
+                for rank, tr in enumerate(top_list, 1)
             ]
         )
-        st.dataframe(
-            top_df.style.format({"E_FM": "{:.6f}", "ΔE_FM": "{:+.6f}", "%SD": "{:.2f}%"}).map(_style_rf, subset=["RF"]),
-            width="stretch",
-            hide_index=True,
+        tl, tr_col = st.columns([1.15, 1.0])
+        with tl:
+            st.dataframe(
+                top_df.style.format({"E_FM": "{:.5f}", "Hơn hạng #1": "+{:.5f}", "%SD": "{:.2f}%"})
+                .map(_style_rf, subset=["RF vs chuẩn"])
+                .map(_style_neg, subset=["Nhánh âm"])
+                .background_gradient(subset=["E_FM"], cmap="YlGn_r"),
+                width="stretch",
+                hide_index=True,
+            )
+        with tr_col:
+            fig_top, ax_top = plt.subplots(figsize=(6.2, 4.1), dpi=130)
+            ranks_lbl = [f"#{i}" for i in range(1, len(top_list) + 1)]
+            efms_t = [tr.e_fm for tr in top_list]
+            rfs_t = [robinson_foulds(tr, REF_TREE_6)["rf"] for tr in top_list]
+            cols_t = ["#16a34a" if rf == 0 else "#f97316" for rf in rfs_t]
+            y_t = np.arange(len(top_list))
+            ax_top.barh(y_t, efms_t, color=cols_t, height=0.62, alpha=0.9)
+            vmax_t = max(efms_t) if max(efms_t) > 0 else 1.0
+            for i, (val, rf) in enumerate(zip(efms_t, rfs_t)):
+                ax_top.text(val + vmax_t * 0.02, i, f"{val:.4f} (RF={rf}/6)", va="center", fontsize=8.3, fontweight="bold")
+            ax_top.set_yticks(y_t)
+            ax_top.set_yticklabels(ranks_lbl, fontsize=9, fontweight="bold")
+            ax_top.invert_yaxis()
+            ax_top.set_xlim(0, vmax_t * 1.42)
+            ax_top.set_xlabel("Sai số E_FM (xanh lá = đúng cây chuẩn, cam = lệch chuẩn)", fontsize=8.8)
+            ax_top.set_title(f"Top 10 cây tốt nhất – {t2_gene}", fontsize=10.5, fontweight="bold")
+            ax_top.grid(axis="x", linestyle="--", alpha=0.35)
+            ax_top.spines["top"].set_visible(False)
+            ax_top.spines["right"].set_visible(False)
+            fig_top.tight_layout()
+            st.pyplot(fig_top)
+            plt.close(fig_top)
+
+    with st.expander("🔍 Nhật ký từng vòng tính ma trận Q của NJ (M4)"):
+        st.caption(
+            "Lưu ý: Ma trận tiêu chí Q(i, j) = (n − 2)·D(i, j) − rᵢ − rⱼ luôn mang dấu âm; "
+            "cặp nào có Q âm nhất (nhỏ nhất) sẽ được NJ chọn gộp trước ở mỗi vòng."
         )
-        st.code(format_logs(nj_r, digits=4), language="text")
+        for step in nj_r.logs:
+            if step.get("final"):
+                bl = step["branch_lengths"]
+                st.success(
+                    "**Bước cuối (n = 3):** Nối 3 nút còn lại vào tâm `V` → "
+                    + ", ".join(f"`d({nd}, V) = {ln:.4f}`" for nd, ln in bl.items())
+                )
+            else:
+                pa, pb = step["pair"]
+                bl = step["branch_lengths"]
+                u_name = step["new_node"]
+                st.markdown(
+                    f"**Vòng {step['step']} (n = {step['n_nodes']}):** "
+                    f"Chọn cặp **`({pa}, {pb})`** "
+                    f"(Q nhỏ nhất = **`{step['q_min']:.4f}`**) → tạo nút **`{u_name}`** "
+                    f"(`d({pa}, {u_name}) = {bl[pa]:.4f}`, `d({pb}, {u_name}) = {bl[pb]:.4f}`)"
+                )
+                q_df = pd.DataFrame(step["Q"], index=step["nodes"], columns=step["nodes"])
+                st.dataframe(
+                    q_df.style.format("{:.4f}").background_gradient(cmap="Blues_r", axis=None),
+                    width="stretch",
+                )
 
 
 # ---------------------------------------------------------------------------
