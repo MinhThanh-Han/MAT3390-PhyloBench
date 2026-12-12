@@ -14,7 +14,7 @@ import time
 from typing import Any
 
 import numpy as np
-from scipy.optimize import nnls
+from scipy.optimize import lsq_linear, nnls
 
 from .interfaces import DistanceMatrix, TreeResult
 from .newick import TreeNode, to_newick
@@ -300,7 +300,10 @@ def _fit_tree_wls_prepared(
     # WLS voi w_ij = 1 / d_tilde_ij^2 <=> min_d || sqrt(W) X d - sqrt(W) D ||_2^2
     A = X * inv_d[:, np.newaxis]
     if non_negative:
-        branch_lengths, _ = nnls(A, b_weighted)
+        try:
+            branch_lengths, _ = nnls(A, b_weighted, maxiter=max(1000, 50 * A.shape[1]))
+        except RuntimeError:
+            branch_lengths = lsq_linear(A, b_weighted, bounds=(0.0, np.inf)).x
     else:
         branch_lengths, *_ = np.linalg.lstsq(A, b_weighted, rcond=None)
 
