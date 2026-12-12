@@ -178,36 +178,56 @@ Xét ma trận khoảng cách $D$ trên 4 loài từ cây thật `((A,B),(C,D))`
 
 ```text
 TinsinhCK/
+├── README.md
 ├── PIPELINE.md
 ├── requirements.txt
 ├── tools/
-│   └── muscle.exe                         # MUSCLE 5.3 (Windows)
+│   └── muscle.exe                             # MUSCLE 5.3 (Windows)
 ├── data_M1_tinsinh/
-│   ├── config.json                        # Cấu hình 4 gen, 6 loài
+│   ├── config.json                            # Cấu hình 4 gen, 6 loài
 │   └── data/
-│       ├── raw/                           # 12 file GenBank gốc (.gb)
-│       ├── fasta/                         # 4 file FASTA chưa gióng hàng (M1)
-│       ├── msa/                           # 4 file FASTA đã gióng hàng + msa_summary (M2)
-│       ├── lock.json                      # Khóa phiên bản Accession
-│       ├── manifest.tsv                   # Bảng kiểm kê 24 trình tự + SHA-256
+│       ├── raw/                               # 12 file GenBank gốc (.gb)
+│       ├── fasta/                             # 4 file FASTA chưa gióng hàng (M1)
+│       ├── msa/                               # 4 file FASTA đã gióng hàng + msa_summary (M2)
+│       ├── distances/                         # 24 ma trận khoảng cách (.tsv, .phy) + m3_summary (M3)
+│       ├── lock.json                          # Khóa phiên bản Accession
+│       ├── manifest.tsv                       # Bảng kiểm kê 24 trình tự + SHA-256
 │       └── provenance.log
 ├── src/
 │   ├── __init__.py
-│   ├── interfaces.py                      # Kiểu dữ liệu chung: MSA, DistanceMatrix, TreeResult
-│   ├── fetch_ncbi.py                      # M1: Tải/trích xuất dữ liệu NCBI
-│   ├── msa_io.py                          # M2: Gióng hàng MSA & xử lý gap/N
-│   ├── distances.py                       # M3: p-distance, JC69, K2P
-│   ├── nj.py                              # M4: Neighbor-Joining
-│   ├── fm.py                              # M5: Fitch-Margoliash (WLS, NNLS)
-│   ├── hybrid.py                          # M6: Hybrid NJ + FM
-│   ├── newick.py                          # M7: Newick & vẽ cây
-│   ├── metrics.py                         # M8: Robinson-Foulds, %SD
-│   ├── bootstrap.py                       # M8: Bootstrap
-│   └── benchmark.py                       # M10: Đo thời gian & RAM
+│   ├── interfaces.py                          # Kiểu dữ liệu chung: MSA, DistanceMatrix, TreeResult
+│   ├── fetch_ncbi.py                          # M1: Tải/trích xuất dữ liệu NCBI
+│   ├── msa_io.py                              # M2: Gióng hàng MSA & xử lý gap/N
+│   ├── distances.py                           # M3: p-distance, JC69, K2P
+│   ├── nj.py                                  # M4: Neighbor-Joining
+│   ├── fm.py                                  # M5: Fitch-Margoliash (WLS, NNLS)
+│   ├── hybrid.py                              # M6: Hybrid NJ + FM
+│   ├── newick.py                              # M7: Newick, định gốc & vẽ cây
+│   ├── metrics.py                             # M8: Robinson-Foulds, E_FM, %SD
+│   ├── bootstrap.py                           # M8: Bootstrap
+│   ├── compare_tools.py                       # M9: Đối chiếu Bio.Phylo & PHYLIP
+│   └── benchmark.py                           # M10: Đo thời gian, RAM & tổng hợp thực nghiệm
 ├── notebooks/
-│   ├── M1_thu_thap_du_lieu_Colab.ipynb    # Chạy trực tiếp trên VS Code
-│   └── M2_msa_va_xu_ly_gap.ipynb          # Chạy trực tiếp trên VS Code
-└── tests/                                 # Kiểm thử pytest
+│   ├── M1_thu_thap_du_lieu_Colab.ipynb        # M1: Thu thập & kiểm kê dữ liệu NCBI
+│   ├── M2_msa_va_xu_ly_gap.ipynb              # M2: Gióng hàng MSA & xử lý gap/N
+│   ├── M3_khoang_cach.ipynb                   # M3: Ma trận khoảng cách p, JC69, K2P
+│   ├── M4_neighbor_joining.ipynb              # M4: Neighbor-Joining & 24 cây NJ
+│   ├── M5_fitch_margoliash.ipynb              # M5: Fitch-Margoliash vét cạn (WLS/NNLS)
+│   ├── M6_hybrid_nj_fm.ipynb                  # M6: Hybrid NJ + FM
+│   ├── M7_newick_va_ve_cay.ipynb              # M7: Đọc/xuất Newick & trực quan hóa cây
+│   ├── M8_danh_gia_va_bootstrap.ipynb         # M8: Robinson-Foulds, %SD & Bootstrap
+│   ├── M9_doi_chieu_cong_cu.ipynb             # M9: Đối chiếu Bio.Phylo & PHYLIP
+│   └── M10_benchmark_va_tong_hop.ipynb        # M10: Benchmark thời gian/RAM & tổng hợp cuối
+└── tests/
+    ├── conftest.py
+    ├── test_distances.py                      # Kiểm thử M3
+    ├── test_nj.py                             # Kiểm thử M4
+    ├── test_fm.py                             # Kiểm thử M5
+    ├── test_hybrid.py                         # Kiểm thử M6
+    ├── test_newick.py                         # Kiểm thử M7
+    ├── test_m8.py                             # Kiểm thử M8
+    ├── test_m9.py                             # Kiểm thử M9
+    └── test_benchmark.py                      # Kiểm thử M10 & đầu-cuối (4 nhóm)
 ```
 
 ### Cài đặt và chạy nhanh
@@ -216,10 +236,13 @@ TinsinhCK/
 # 1. Cài đặt thư viện
 pip install -r requirements.txt
 
-# 2. Chạy lại M1 (chế độ offline từ 12 file .gb có sẵn, hoặc online với --email)
+# 2. Chạy toàn bộ bộ kiểm thử tự động (188/188 passed)
+pytest -v
+
+# 3. Chạy lại M1 (chế độ offline từ 12 file .gb có sẵn, hoặc online với --email)
 python -m src.fetch_ncbi --offline
 
-# 3. Chạy M2 (gióng hàng 4 gen bằng MUSCLE 5.3 và xuất bảng thống kê gap/N)
+# 4. Chạy M2 (gióng hàng 4 gen bằng MUSCLE 5.3 và xuất bảng thống kê gap/N)
 python -m src.msa_io
 ```
 
