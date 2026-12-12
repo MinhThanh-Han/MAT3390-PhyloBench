@@ -320,9 +320,9 @@ def test_fit_tree_wls_zero_distance_no_div_zero() -> None:
     res_wls = fit_tree_wls(tree, dm_zero, non_negative=False, eps=1e-6)
     res_nnls = fit_tree_wls(tree, dm_zero, non_negative=True, eps=1e-6)
 
-    assert math.isfinite(res_wls.e_fm or math.nan)
+    assert res_wls.e_fm is not None and math.isfinite(res_wls.e_fm)
     assert res_wls.e_fm == pytest.approx(0.0, abs=1e-10)
-    assert math.isfinite(res_nnls.e_fm or math.nan)
+    assert res_nnls.e_fm is not None and math.isfinite(res_nnls.e_fm)
     assert res_nnls.n_negative_branches == 0
     assert all(length >= 0.0 for _, _, length in res_nnls.edges)
 
