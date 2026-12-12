@@ -533,7 +533,7 @@ with tab3:
 
         bp_rows = [
             {"Phân hoạch (Bipartition)": format_bipartition(bp), "Tỷ lệ hỗ trợ (%)": pct}
-            for bp, pct in sorted(boot["bipartition_support"].items(), key=lambda kv: -kv[1])[:8]
+            for bp, pct in sorted(boot["support_pct"].items(), key=lambda kv: -kv[1])[:8]
         ]
         st.dataframe(pd.DataFrame(bp_rows).style.format({"Tỷ lệ hỗ trợ (%)": "{:.1f}%"}), width="stretch", hide_index=True)
 
