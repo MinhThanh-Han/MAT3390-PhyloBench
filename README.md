@@ -10,13 +10,14 @@
 
 ---
 
-## Thành viên nhóm
+## Thành viên nhóm & Đánh giá mức độ đóng góp
 
-| STT | Họ và tên | Mã sinh viên | Phân công chính |
-|---|---|---|---|
-| 1 | Hán Minh Thành | `24001699` | Quản lý pipeline, M1, M2, M6, M8, M9, M10, Web App (`app.py`) |
-| 2 | Nguyễn Thế Tráng | `24001710` | M3 (Khoảng cách tiến hóa), M4 (Neighbor-Joining) |
-| 3 | Bùi Tiến Thành | `24001698` | M5 (Fitch-Margoliash WLS/NNLS), M7 (Newick & vẽ cây) |
+| STT | Họ và tên | Mã sinh viên | Phân công chính | Tỉ lệ đóng góp |
+|---|---|---|---|---:|
+| 1 | Hán Minh Thành | `24001699` | Quản lý pipeline, M2, M6, M8, M9, M10, Web App (`app.py`), viết báo cáo | 35% |
+| 2 | Nguyễn Thế Tráng | `24001710` | M1 (Thu thập dữ liệu NCBI), M3 (Khoảng cách tiến hóa), M4 (Neighbor-Joining), làm slide | 35% |
+| 3 | Bùi Tiến Thành | `24001698` | M5 (Fitch-Margoliash WLS/NNLS), M7 (Newick & vẽ cây), làm slide | 30% |
+| | **Tổng cộng** | | | **100%** |
 
 ---
 
