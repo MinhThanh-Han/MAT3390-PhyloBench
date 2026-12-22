@@ -177,7 +177,7 @@ Xét ma trận khoảng cách $D$ trên 4 loài từ cây thật `((A,B),(C,D))`
 ## 6. Cấu trúc thư mục và hướng dẫn chạy
 
 ```text
-TinsinhCK/
+MAT3390-PhyloBench/
 ├── README.md
 ├── PIPELINE.md
 ├── requirements.txt
