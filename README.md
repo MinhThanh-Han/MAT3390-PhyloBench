@@ -10,7 +10,7 @@
 
 ---
 
-## Thành viên nhóm & Đánh giá mức độ đóng góp
+## Thành viên nhóm (Gr04) & Đánh giá mức độ đóng góp
 
 | STT | Họ và tên | Mã sinh viên | Phân công chính | Tỉ lệ đóng góp |
 |---|---|---|---|---:|
