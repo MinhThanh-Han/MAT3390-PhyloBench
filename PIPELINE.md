@@ -181,6 +181,9 @@ TinsinhCK/
 ├── README.md
 ├── PIPELINE.md
 ├── requirements.txt
+├── app.py                                     # Ứng dụng Web tương tác (Streamlit)
+├── .streamlit/
+│   └── config.toml                            # Cấu hình giao diện & server Streamlit
 ├── tools/
 │   └── muscle.exe                             # MUSCLE 5.3 (Windows)
 ├── data_M1_tinsinh/
@@ -244,6 +247,10 @@ python -m src.fetch_ncbi --offline
 
 # 4. Chạy M2 (gióng hàng 4 gen bằng MUSCLE 5.3 và xuất bảng thống kê gap/N)
 python -m src.msa_io
+
+# 5. Chạy ứng dụng Web tương tác (Streamlit) cục bộ
+#    Hoặc truy cập bản online 24/7: https://mat3390-phylobench.streamlit.app
+streamlit run app.py
 ```
 
 Thành viên có thể mở trực tiếp các notebook trong thư mục `notebooks/` trên VS Code và bấm **Run All** để chạy từng module.
